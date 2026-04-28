@@ -26,16 +26,19 @@ function kurang(i){
         keranjang.splice(i,1);
     }
     updateKeranjang();
-}function updateKeranjang(){
+}
+
+function updateKeranjang(){
     let list = document.getElementById("list-item-keranjang");
     let total = 0;
     list.innerHTML = "";
 
     keranjang.forEach((item,index)=>{
-        total += item.harga * item.qty;
 
         list.innerHTML += `
         <div class="cart-item">
+            <input type="checkbox" class="cek-item" data-index="${index}" checked onchange="hitungTotal()">
+
             <p class="nama">${item.nama}</p>
 
             <div class="qty">
@@ -51,8 +54,24 @@ function kurang(i){
         `;
     });
 
-    document.getElementById("total-harga").innerText = total;
     document.getElementById("notif-keranjang").innerText = keranjang.length;
+
+    hitungTotal(); // ⬅️ penting
+}
+
+function hitungTotal(){
+    let checkboxes = document.querySelectorAll(".cek-item");
+    let total = 0;
+
+    checkboxes.forEach(cb=>{
+        if(cb.checked){
+            let index = cb.getAttribute("data-index");
+            let item = keranjang[index];
+            total += item.harga * item.qty;
+        }
+    });
+
+    document.getElementById("total-harga").innerText = total.toLocaleString('id-ID');
 }
 
 function hapus(i){
@@ -72,12 +91,24 @@ function checkoutWA(){
     let pesan = "🛍️ Pesanan:\n\n";
     let total = 0;
 
-    keranjang.forEach(item=>{
-        let subtotal = item.harga * item.qty;
-        total += subtotal;
+    let checkboxes = document.querySelectorAll(".cek-item");
 
-        pesan += `- ${item.nama} x${item.qty} = Rp ${subtotal}\n`;
+    checkboxes.forEach(cb=>{
+        if(cb.checked){
+            let index = cb.getAttribute("data-index");
+            let item = keranjang[index];
+
+            let subtotal = item.harga * item.qty;
+            total += subtotal;
+
+            pesan += `- ${item.nama} x${item.qty} = Rp ${subtotal.toLocaleString('id-ID')}\n`;
+        }
     });
+
+    if(total === 0){
+        alert("Pilih dulu item yang mau dibeli ya 😊");
+        return;
+    }
 
     pesan += `\n💰 Total: Rp ${total.toLocaleString('id-ID')}`;
 
