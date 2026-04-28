@@ -84,8 +84,14 @@ function checkoutWA(){
     window.open(`https://wa.me/6285691198653?text=${encodeURIComponent(pesan)}`);
 }
 
-function beliSekarang(nama,harga){
-    let pesan = `Saya mau beli ${nama}`;
+function beliSekarang(nama, harga){
+    let qty = 1;
+    let total = harga * qty;
+
+    let pesan = `🛍️ Pesanan:\n\n`;
+    pesan += `- ${nama} x${qty} = Rp ${total.toLocaleString('id-ID')}`;
+    pesan += `\n\n💰 Total: Rp ${total.toLocaleString('id-ID')}`;
+
     window.open(`https://wa.me/6285691198653?text=${encodeURIComponent(pesan)}`);
 }
 
